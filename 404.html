@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Road Ends · War of the Realms</title>
+<link rel="icon" href="/wotr-wiki/static/icon.png">
+<style>
+  /* the codex's own faces, from the site itself (this page can be served at any address, so the paths are whole) */
+  @font-face { font-family: "Pixelify Sans"; font-weight: 400 700; font-display: swap; src: url("/wotr-wiki/static/wotr/fonts/PixelifySans.woff2") format("woff2"); }
+  @font-face { font-family: "Silkscreen"; font-weight: 400; font-display: swap; src: url("/wotr-wiki/static/wotr/fonts/Silkscreen.woff2") format("woff2"); }
+  @font-face { font-family: "Crimson Pro"; font-style: italic; font-weight: 400; font-display: swap; src: url("/wotr-wiki/static/wotr/fonts/CrimsonPro-Italic.woff2") format("woff2"); }
+  :root { --ink: #0a0806; --gold: #d8ab4f; --gold2: #f0c96b; --text: #dcd0bb; --glow: rgba(216, 171, 79, 0.16); }
+  * { box-sizing: border-box; }
+  html { cursor: url("/wotr-wiki/static/wotr/ui/cursor.svg") 0 0, auto; }
+  a { cursor: url("/wotr-wiki/static/wotr/ui/cursor-hover.svg") 0 0, pointer; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: #100d0a url("/wotr-wiki/static/wotr/ui/dither-dark-50.svg") 0 0 / 4px 4px;
+    color: var(--text);
+    font-family: "Crimson Pro", Georgia, serif;
+    text-align: center;
+  }
+  main {
+    width: min(40rem, 100%);
+    border: 10px solid transparent;
+    border-image: url("/wotr-wiki/static/wotr/ui/frame-dialog-dark.svg") 5 fill / 10px stretch;
+    image-rendering: pixelated;
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45);
+  }
+  .wotr-px-art { display: block; width: 100%; height: auto; aspect-ratio: 320 / 120; image-rendering: pixelated; }
+  .wotr-px-art .veil { display: none; }
+  .wotr-px-art .tw { animation: px-twinkle 3.2s steps(1) infinite; }
+  @keyframes px-twinkle { 0%, 60%, 100% { opacity: 1; } 70% { opacity: 0.35; } 80% { opacity: 0; } 90% { opacity: 0.35; } }
+  .words { padding: 14px 18px 22px; }
+  .mark {
+    margin: 0;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 8px 0 6px;
+    font-family: "Pixelify Sans", sans-serif;
+    font-weight: 400;
+    font-size: 54px;
+    line-height: 54px;
+    color: var(--gold2);
+    text-shadow: 2px 2px 0 var(--ink), 4px 4px 0 #6e4a14;
+  }
+  p.say { margin: 0 auto; max-width: 32rem; font-size: 1.2rem; font-style: italic; line-height: 1.55; }
+  nav { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  nav a {
+    padding: 4px 12px;
+    border: 6px solid transparent;
+    border-image: url("/wotr-wiki/static/wotr/ui/frame-btn-dark.svg") 3 fill / 6px stretch;
+    image-rendering: pixelated;
+    font-family: "Silkscreen", monospace;
+    font-size: 16px;
+    line-height: 24px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--gold2);
+  }
+  nav a:hover,
+  nav a:focus-visible {
+    border-image-source: url("/wotr-wiki/static/wotr/ui/frame-btn-dark-hot.svg");
+    box-shadow: 0 0 0 2px var(--glow), 0 0 0 4px var(--glow);
+    outline: none;
+  }
+  @media (max-width: 480px) { h1 { font-size: 36px; line-height: 36px; } }
+  @media (prefers-reduced-motion: reduce) { .wotr-px-art .tw { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <svg class="wotr-px-art" viewBox="0 0 320 120" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect y="0" width="320" height="16" fill="#130e0c"/><rect y="16" width="320" height="16" fill="#1b140e"/><rect y="32" width="320" height="16" fill="#281e12"/><rect y="48" width="320" height="16" fill="#382a17"/><rect y="64" width="320" height="16" fill="#4a381d"/><rect y="80" width="320" height="40" fill="#5e4823"/><path d="M-2 13.5h322" fill="none" stroke="#1b140e" stroke-dasharray="1 3"/><path d="M0 14.5h320" fill="none" stroke="#1b140e" stroke-dasharray="1 1"/><path d="M-2 15.5h322" fill="none" stroke="#1b140e" stroke-dasharray="3 1"/><path d="M-2 29.5h322" fill="none" stroke="#281e12" stroke-dasharray="1 3"/><path d="M0 30.5h320" fill="none" stroke="#281e12" stroke-dasharray="1 1"/><path d="M-2 31.5h322" fill="none" stroke="#281e12" stroke-dasharray="3 1"/><path d="M-2 45.5h322" fill="none" stroke="#382a17" stroke-dasharray="1 3"/><path d="M0 46.5h320" fill="none" stroke="#382a17" stroke-dasharray="1 1"/><path d="M-2 47.5h322" fill="none" stroke="#382a17" stroke-dasharray="3 1"/><path d="M-2 61.5h322" fill="none" stroke="#4a381d" stroke-dasharray="1 3"/><path d="M0 62.5h320" fill="none" stroke="#4a381d" stroke-dasharray="1 1"/><path d="M-2 63.5h322" fill="none" stroke="#4a381d" stroke-dasharray="3 1"/><path d="M-2 77.5h322" fill="none" stroke="#5e4823" stroke-dasharray="1 3"/><path d="M0 78.5h320" fill="none" stroke="#5e4823" stroke-dasharray="1 1"/><path d="M-2 79.5h322" fill="none" stroke="#5e4823" stroke-dasharray="3 1"/><path fill="#b7a479" d="M163 1h1v1h-1zM195 2h1v1h-1zM174 3h1v1h-1zM24 7h1v1h-1zM221 13h1v1h-1zM306 17h1v1h-1zM71 19h1v1h-1zM228 21h1v1h-1zM88 22h1v1h-1zM225 23h1v1h-1zM37 28h1v1h-1zM14 29h1v1h-1zM190 29h1v1h-1zM230 30h1v1h-1zM118 32h1v1h-1zM125 32h1v1h-1zM204 34h1v1h-1zM62 35h1v1h-1zM39 47h1v1h-1zM293 52h1v1h-1zM60 55h1v1h-1zM153 57h1v1h-1zM208 57h1v1h-1zM174 62h1v1h-1zM137 64h1v1h-1zM309 64h1v1h-1zM314 64h1v1h-1zM251 65h1v1h-1zM68 66h1v1h-1zM290 68h1v1h-1zM156 69h1v1h-1z"/><path fill="#9c885f" d="M122 1h1v1h-1zM121 2h3v1h-3zM122 3h1v1h-1zM316 4h1v1h-1zM315 5h3v1h-3zM316 6h1v1h-1zM125 9h1v1h-1zM124 10h3v1h-3zM125 11h1v1h-1zM97 19h1v1h-1zM96 20h3v1h-3zM97 21h1v1h-1zM7 39h1v1h-1zM6 40h3v1h-3zM7 41h1v1h-1zM24 44h1v1h-1zM23 45h3v1h-3zM24 46h1v1h-1zM300 67h1v1h-1zM299 68h3v1h-3zM300 69h1v1h-1z"/><path class="tw" style="animation-delay:-0.4s;animation-duration:3.2s" fill="#fff0c0" d="M316 5h1v1h-1zM283 24h1v1h-1zM275 43h1v1h-1zM73 44h1v1h-1zM24 45h1v1h-1zM141 45h1v1h-1zM21 54h1v1h-1zM249 57h1v1h-1zM99 66h1v1h-1z"/><path class="tw" style="animation-delay:-1.7s;animation-duration:2.4s" fill="#fff0c0" d="M122 2h1v1h-1zM125 10h1v1h-1zM224 14h1v1h-1zM156 16h1v1h-1zM97 20h1v1h-1zM131 34h1v1h-1zM7 40h1v1h-1zM161 40h1v1h-1zM312 58h1v1h-1z"/><path class="tw" style="animation-delay:-2.8s;animation-duration:4s" fill="#fff0c0" d="M14 5h1v1h-1zM188 11h1v1h-1zM145 20h1v1h-1zM222 23h1v1h-1zM296 38h1v1h-1zM220 55h1v1h-1zM300 68h1v1h-1z"/><path fill="#423828" d="M164 8h1v1h-1zM161 9h1v1h-1zM163 9h1v1h-1zM165 9h1v1h-1zM167 9h1v1h-1zM158 10h1v1h-1zM160 10h1v1h-1zM162 10h1v1h-1zM166 10h1v1h-1zM168 10h1v1h-1zM170 10h1v1h-1zM157 11h1v1h-1zM159 11h1v1h-1zM169 11h1v1h-1zM171 11h1v1h-1zM156 12h1v1h-1zM172 12h1v1h-1zM155 13h1v1h-1zM173 13h1v1h-1zM154 14h1v1h-1zM174 14h1v1h-1zM155 15h1v1h-1zM173 15h1v1h-1zM154 16h1v1h-1zM174 16h1v1h-1zM153 17h1v1h-1zM175 17h1v1h-1zM154 18h1v1h-1zM174 18h1v1h-1zM153 19h1v1h-1zM175 19h1v1h-1zM152 20h1v1h-1zM176 20h1v1h-1zM153 21h1v1h-1zM175 21h1v1h-1zM154 22h1v1h-1zM174 22h1v1h-1zM153 23h1v1h-1zM175 23h1v1h-1zM154 24h1v1h-1zM174 24h1v1h-1zM155 25h1v1h-1zM173 25h1v1h-1zM154 26h1v1h-1zM174 26h1v1h-1zM155 27h1v1h-1zM173 27h1v1h-1zM156 28h1v1h-1zM172 28h1v1h-1zM157 29h1v1h-1zM159 29h1v1h-1zM169 29h1v1h-1zM171 29h1v1h-1zM158 30h1v1h-1zM160 30h1v1h-1zM162 30h1v1h-1zM166 30h1v1h-1zM168 30h1v1h-1zM170 30h1v1h-1zM161 31h1v1h-1zM163 31h1v1h-1zM165 31h1v1h-1zM167 31h1v1h-1zM164 32h1v1h-1z"/><path fill="#b39a62" d="M164 11h1v1h-1zM160 12h9v1h-9zM158 13h13v1h-13zM157 14h15v2h-15zM156 16h17v2h-17zM155 18h19v5h-19zM156 23h17v2h-17zM157 25h15v2h-15zM158 27h13v1h-13zM160 28h9v1h-9zM164 29h1v1h-1z"/><path fill="#f3dca0" d="M165 13h1v1h-1zM161 14h9v1h-9zM160 15h11v1h-11zM159 16h13v1h-13zM158 17h15v2h-15zM157 19h17v5h-17zM158 24h15v2h-15zM159 26h13v1h-13zM160 27h11v1h-11zM161 28h9v1h-9zM165 29h1v1h-1z"/><path fill="#1b140e" d="M159 9h1v1h-1zM155 10h9v1h-9zM154 11h11v1h-11zM153 12h13v1h-13zM152 13h15v2h-15zM151 15h17v5h-17zM152 20h15v2h-15zM153 22h13v1h-13zM154 23h11v1h-11zM155 24h9v1h-9zM159 25h1v1h-1z"/><path fill="#3a2c16" d="M0 120V85h2V86h2V86h2V86h2V88h2V89h2V89h2V90h2V91h2V90h2V89h2V88h2V86h2V85h2V84h2V85h2V86h2V88h2V89h2V90h2V91h2V92h2V94h2V95h2V97h2V98h2V99h2V100h2V100h2V100h2V100h2V99h2V99h2V98h2V97h2V96h2V96h2V95h2V94h2V93h2V92h2V92h2V91h2V90h2V90h2V88h2V88h2V86h2V86h2V86h2V85h2V85h2V84h2V83h2V81h2V82h2V82h2V83h2V83h2V84h2V85h2V85h2V86h2V87h2V88h2V88h2V89h2V89h2V91h2V91h2V92h2V93h2V93h2V92h2V92h2V92h2V92h2V93h2V94h2V95h2V95h2V96h2V97h2V98h2V99h2V100h2V100h2V100h2V100h2V100h2V100h2V100h2V99h2V99h2V99h2V99h2V99h2V100h2V100h2V99h2V100h2V100h2V100h2V100h2V100h2V100h2V100h2V99h2V100h2V100h2V100h2V100h2V100h2V100h2V100h2V100h2V100h2V99h2V100h2V100h2V99h2V99h2V100h2V99h2V100h2V100h2V100h2V100h2V99h2V100h2V100h2V100h2V99h2V99h2V98h2V96h2V97h2V96h2V95h2V95h2V94h2V94h2V93h2V92h2V92h2V91h2V89h2V90h2V89h2V88h2V88h2V89h2V90h2V90h2V91h2V92h2V92h2V93h2V92h2V93h2V94h2V120z"/><path fill="#0d0907" d="M221 58h7v2h-7zM185 60h7v2h-7zM222 60h5v44h-5zM239 60h7v2h-7zM186 62h5v44h-5zM240 62h5v42h-5zM282 62h5v1h-5zM279 63h3v1h-3zM287 63h3v1h-3zM277 64h3v1h-3zM289 64h3v1h-3zM275 65h3v1h-3zM291 65h3v1h-3zM274 66h3v1h-3zM292 66h3v1h-3zM273 67h3v2h-3zM293 67h3v2h-3zM272 69h3v1h-3zM294 69h3v1h-3zM271 70h3v3h-3zM295 70h3v2h-3zM270 73h3v33h-3zM205 81h1v1h-1zM204 82h2v2h-2zM207 82h2v2h-2zM204 84h5v20h-5zM296 84h3v22h-3zM258 90h2v1h-2zM261 90h1v1h-1zM258 91h4v2h-4zM258 93h5v10h-5zM258 103h7v3h-7zM288 103h3v1h-3zM204 104h7v1h-7zM222 104h9v2h-9zM238 104h9v2h-9zM248 104h5v2h-5zM288 104h4v2h-4zM198 105h2v1h-2zM201 105h10v1h-10zM281 105h3v1h-3zM0 106h320v14h-320z"/><g class="veil" opacity=".5"><rect width="136" height="120" fill="#050403"/><path d="M136.5 0v120M137.5 -1v120M138.5 0v120M139.5 -1v120M140.5 0v120M141.5 -1v120M142.5 0v120M143.5 -1v120M144.5 0v120M145.5 -1v120M146.5 0v120M147.5 -1v120M148.5 0v120M149.5 -1v120M150.5 0v120M151.5 -1v120M152.5 0v120M153.5 -1v120M154.5 0v120M155.5 -1v120M156.5 0v120M157.5 -1v120M158.5 0v120M159.5 -1v120" stroke="#050403" stroke-dasharray="1 1"/><path d="M160.5 0v120M161.5 -2v120M162.5 0v120M163.5 -2v120M164.5 0v120M165.5 -2v120M166.5 0v120M167.5 -2v120M168.5 0v120M169.5 -2v120M170.5 0v120M171.5 -2v120M172.5 0v120M173.5 -2v120M174.5 0v120M175.5 -2v120M176.5 0v120M177.5 -2v120M178.5 0v120M179.5 -2v120M180.5 0v120M181.5 -2v120M182.5 0v120M183.5 -2v120" stroke="#050403" stroke-dasharray="1 3"/></g></svg>
+  <div class="words">
+    <p class="mark">War of the Realms</p>
+    <h1>The Road Ends Here</h1>
+    <p class="say">Whatever stood on this spot has been moved, renamed or struck from the register. The cold keeps the dead quiet; it keeps old links quiet too.</p>
+    <nav>
+      <a href="/wotr-wiki/">The Front Gate</a>
+      <a href="/wotr-wiki/start-here">Start Here</a>
+    </nav>
+  </div>
+</main>
+</body>
+</html>

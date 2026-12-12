@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>War of the Realms</title>
+<meta name="description" content="War of the Realms: a medieval world that runs on old magic. The wiki.">
+<meta property="og:title" content="War of the Realms">
+<meta property="og:description" content="A mythic epic of a medieval world that runs on old magic: great houses at odds, lethal courts, ancient powers, and souls that climb a ladder of sixteen Stages.">
+<link rel="icon" href="./static/icon.png">
+<link rel="preload" href="static/wotr/fonts/JacquardaBastarda9.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* the codex's own faces (SIL OFL, licenses beside them), served from the site itself */
+  @font-face { font-family: "Jacquarda Bastarda 9"; font-weight: 400; font-display: swap; src: url("static/wotr/fonts/JacquardaBastarda9.woff2") format("woff2"); }
+  @font-face { font-family: "Jacquard 24"; font-weight: 400; font-display: swap; src: url("static/wotr/fonts/Jacquard24.woff2") format("woff2"); }
+  @font-face { font-family: "Jacquard 12"; font-weight: 400; font-display: swap; src: url("static/wotr/fonts/Jacquard12.woff2") format("woff2"); }
+  @font-face { font-family: "Silkscreen"; font-weight: 400; font-display: swap; src: url("static/wotr/fonts/Silkscreen.woff2") format("woff2"); }
+  @font-face { font-family: "Silkscreen"; font-weight: 700; font-display: swap; src: url("static/wotr/fonts/Silkscreen-Bold.woff2") format("woff2"); }
+  @font-face { font-family: "Pixelify Sans"; font-weight: 400 700; font-display: swap; src: url("static/wotr/fonts/PixelifySans.woff2") format("woff2"); }
+  @font-face { font-family: "Crimson Pro"; font-weight: 200 900; font-display: swap; src: url("static/wotr/fonts/CrimsonPro.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Crimson Pro"; font-weight: 200 900; font-display: swap; src: url("static/wotr/fonts/CrimsonPro-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Crimson Pro"; font-style: italic; font-weight: 400; font-display: swap; src: url("static/wotr/fonts/CrimsonPro-Italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Crimson Pro"; font-style: italic; font-weight: 400; font-display: swap; src: url("static/wotr/fonts/CrimsonPro-Italic-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+  :root {
+    --bg: #100d0a;
+    --panel: #1c1510;
+    --ink: #0a0806;
+    --gold: #d8ab4f;
+    --gold2: #f0c96b;
+    --gold-deep: #8a5a12;
+    --text: #dcd0bb;
+    --strong: #f4e7c8;
+    --dim: #a3906f;
+    --glow: rgba(216, 171, 79, 0.16);
+    --title: "Jacquarda Bastarda 9", "Jacquard 24", "Pixelify Sans", serif;
+    --head: "Pixelify Sans", "Silkscreen", sans-serif;
+    --head-s: "Pixelify Sans", "Silkscreen", sans-serif;
+    --pixel: "Pixelify Sans", "Silkscreen", monospace;
+    --ui: "Silkscreen", "Pixelify Sans", monospace;
+    --serif: "Crimson Pro", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html {
+    cursor: url("static/wotr/ui/cursor.svg") 0 0, auto;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--bg);
+    scrollbar-color: var(--gold-deep) var(--bg);
+  }
+  a, button { cursor: url("static/wotr/ui/cursor-hover.svg") 0 0, pointer; }
+  body {
+    margin: 0;
+    background: var(--bg) url("static/wotr/ui/dither-dark-50.svg") 0 0 / 4px 4px;
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+  ::selection { background: var(--gold); color: var(--ink); }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+  .wrap { width: min(1180px, 100% - 32px); margin: 0 auto; }
+
+  /* the cover: the hall at night in a dialog frame, the title in the shade on its left */
+  .hero {
+    position: relative;
+    display: grid;
+    isolation: isolate;
+    margin: 24px 0 0;
+    border: 10px solid transparent;
+    border-image: url("static/wotr/ui/frame-dialog-dark.svg") 5 fill / 10px stretch;
+    background: var(--ink);
+    background-clip: padding-box;
+    image-rendering: pixelated;
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45);
+  }
+  .wotr-px-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 320 / 120;
+    image-rendering: pixelated;
+  }
+  /* the art and the words share one cell, so the frame grows to hold the words
+     instead of the title spilling over its top edge on a narrow screen */
+  .hero > .wotr-px-art, .hero > .words { grid-area: 1 / 1; }
+  .hero > .wotr-px-art { height: 100%; }
+  .words {
+    position: relative;
+    margin-right: 42%;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 22px 28px 26px;
+  }
+  .kicker {
+    margin: 0 0 auto;
+    font-family: var(--pixel);
+    font-size: 14px;
+    line-height: 16px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-shadow: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink);
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--title);
+    font-weight: 400;
+    font-size: 72px;
+    line-height: 72px;
+    color: var(--gold2);
+    text-shadow:
+      2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 0 -2px 0 var(--ink),
+      2px 2px 0 var(--ink), -2px 2px 0 var(--ink), 2px -2px 0 var(--ink), -2px -2px 0 var(--ink),
+      4px 4px 0 #6e4a14;
+  }
+  .tagline {
+    margin: 14px 0 20px;
+    max-width: 30rem;
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    color: #e9dcc0;
+    text-shadow: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink);
+  }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 14px;
+    border: 6px solid transparent;
+    border-image: url("static/wotr/ui/frame-btn-dark.svg") 3 fill / 6px stretch;
+    image-rendering: pixelated;
+    font-family: var(--ui);
+    font-size: 16px;
+    line-height: 24px;
+    text-transform: uppercase;
+    color: var(--gold2);
+    transition: transform 90ms steps(1);
+  }
+  .btn--hot,
+  .btn:hover,
+  .btn:focus-visible {
+    border-image-source: url("static/wotr/ui/frame-btn-dark-hot.svg");
+    box-shadow: 0 0 0 2px var(--glow), 0 0 0 4px var(--glow);
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn img { width: 16px; height: 16px; image-rendering: pixelated; }
+
+  /* the rule between parts: a heading with a dotted line and a gem either side */
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 64px 0 22px;
+    font-family: var(--head);
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 48px;
+    color: var(--gold2);
+    text-shadow: 2px 2px 0 var(--ink);
+  }
+  .rule::before,
+  .rule::after {
+    content: "";
+    flex: 1;
+    height: 9px;
+    background:
+      url("static/wotr/ui/gem-9.svg") var(--gem-at, right) center / 9px 9px no-repeat,
+      repeating-linear-gradient(90deg, var(--gold-deep) 0 2px, transparent 2px 4px) 0 50% / calc(100% - 16px) 2px no-repeat;
+  }
+  .rule::after { --gem-at: left; background-position: left center, 16px 50%; }
+  .pitch {
+    max-width: 46rem;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.25rem;
+    color: var(--text);
+  }
+  .pitch em { color: var(--gold2); font-style: normal; }
+
+  /* the shelves: framed panels, an icon and a numeral each */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    min-height: 15rem;
+    padding: 14px 16px 16px;
+    border: 8px solid transparent;
+    border-image: url("static/wotr/ui/frame-panel-dark.svg") 4 fill / 8px stretch;
+    image-rendering: pixelated;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
+    transition: transform 90ms steps(1);
+  }
+  .card__top { display: flex; align-items: center; gap: 10px; }
+  .card__top img { width: 32px; height: 32px; image-rendering: pixelated; }
+  .card__num {
+    font-family: var(--ui);
+    font-size: 16px;
+    line-height: 16px;
+    color: var(--gold);
+  }
+  .card h2 {
+    margin: auto 0 6px;
+    padding-top: 18px;
+    font-family: var(--head-s);
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 36px;
+    color: var(--strong);
+    text-shadow: 2px 2px 0 var(--ink);
+  }
+  .card p { margin: 0; font-size: 1.02rem; line-height: 1.45; color: var(--text); }
+  .card__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-family: var(--pixel);
+    font-size: 14px;
+    line-height: 16px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .card__go::after {
+    content: "";
+    width: 5px;
+    height: 9px;
+    background: url("static/wotr/ui/chevron.svg") 0 0 / 5px 9px no-repeat;
+  }
+  .card:hover,
+  .card:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 2px var(--glow), 0 0 0 4px var(--glow), 6px 6px 0 rgba(0, 0, 0, 0.35);
+  }
+  .card:hover .card__go,
+  .card:focus-visible .card__go { color: var(--gold2); }
+
+  /* quick roads: small buttons, a gem before each name */
+  .links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .link {
+    display: block;
+    padding: 8px 12px 10px;
+    border: 6px solid transparent;
+    border-image: url("static/wotr/ui/frame-btn-dark.svg") 3 fill / 6px stretch;
+    image-rendering: pixelated;
+    transition: transform 90ms steps(1);
+  }
+  .link b {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--pixel);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--gold2);
+  }
+  .link b::before {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 9px;
+    background: url("static/wotr/ui/gem-9.svg") 0 0 / 9px 9px no-repeat;
+  }
+  .link span { display: block; margin-top: 2px; font-size: 0.98rem; line-height: 1.35; color: var(--dim); }
+  .link:hover,
+  .link:focus-visible {
+    border-image-source: url("static/wotr/ui/frame-btn-dark-hot.svg");
+    transform: translateY(-1px);
+  }
+
+  footer {
+    margin: 72px 0 0;
+    padding: 30px 16px 40px;
+    text-align: center;
+    color: var(--dim);
+    font-size: 1rem;
+    font-style: italic;
+  }
+  footer::before {
+    content: "";
+    display: block;
+    width: min(480px, 100%);
+    height: 22px;
+    margin: 0 auto 18px;
+    background: url("static/wotr/ui/divider-dark.svg") center / contain no-repeat;
+    image-rendering: pixelated;
+  }
+  footer .mark {
+    margin: 0 0 6px;
+    font-family: var(--pixel);
+    font-style: normal;
+    font-size: 27px;
+    line-height: 27px;
+    color: var(--gold);
+  }
+
+  /* the scene's one motion, in pixel steps */
+  .wotr-px-art .tw { animation: px-twinkle 3.2s steps(1) infinite; }
+  .wotr-px-art .win { animation: px-window 6s steps(1) infinite; }
+  .wotr-px-art .glow { animation: px-glow 2.4s steps(1) infinite; }
+  .wotr-px-art .sh { animation: px-shimmer 3s steps(1) infinite; }
+  .wotr-px-art .em { opacity: 0; animation: px-rise 4s steps(14) infinite; }
+  .wotr-px-art .fl { opacity: 0; animation: px-flame 0.48s steps(1) infinite; }
+  .wotr-px-art .fl2 { animation-delay: -0.16s; }
+  .wotr-px-art .fl3 { animation-delay: -0.32s; }
+  @keyframes px-twinkle { 0%, 60%, 100% { opacity: 1; } 70% { opacity: 0.35; } 80% { opacity: 0; } 90% { opacity: 0.35; } }
+  @keyframes px-window { 0%, 100% { opacity: 1; } 40% { opacity: 0.55; } 44% { opacity: 1; } 71% { opacity: 0.7; } 74% { opacity: 1; } }
+  @keyframes px-glow { 0%, 100% { opacity: 1; } 33% { opacity: 0.72; } 66% { opacity: 0.88; } }
+  @keyframes px-shimmer { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1px); } }
+  @keyframes px-flame { 0%, 33.33% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
+  @keyframes px-rise { 0% { transform: translate(0, 0); opacity: 1; } 70% { opacity: 1; } 85% { opacity: 0.5; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+
+  @media (max-width: 980px) {
+    h1 { font-size: 54px; line-height: 54px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* a phone: the art on top, the words under it on the ink */
+  @media (max-width: 720px) {
+    .wrap { width: calc(100% - 20px); }
+    .hero { margin-top: 10px; }
+    .hero > .wotr-px-art { aspect-ratio: auto; height: 180px; }
+    .wotr-px-art .veil { display: none; }
+    .hero > .words { grid-area: 2 / 1; margin-right: 0; padding: 14px 14px 18px; }
+    .kicker { margin-bottom: 10px; }
+    h1 { font-size: 45px; line-height: 45px; }
+    .rule { font-size: 36px; line-height: 36px; margin-top: 48px; gap: 10px; }
+    .grid, .links { grid-template-columns: minmax(0, 1fr); }
+    .card { min-height: 0; }
+    .card h2 { font-size: 24px; line-height: 24px; padding-top: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .wotr-px-art .fl { opacity: 0; }
+    .wotr-px-art .fl1 { opacity: 1; }
+    .wotr-px-art .em { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="hero">
+  <svg class="wotr-px-art" viewBox="0 0 320 120" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect y="0" width="320" height="17" fill="#130e0c"/><rect y="17" width="320" height="17" fill="#1b140e"/><rect y="34" width="320" height="17" fill="#281e12"/><rect y="51" width="320" height="17" fill="#382a17"/><rect y="68" width="320" height="17" fill="#4a381d"/><rect y="85" width="320" height="35" fill="#5e4823"/><path d="M0 14.5h320" fill="none" stroke="#1b140e" stroke-dasharray="1 3"/><path d="M-1 15.5h321" fill="none" stroke="#1b140e" stroke-dasharray="1 1"/><path d="M0 16.5h320" fill="none" stroke="#1b140e" stroke-dasharray="3 1"/><path d="M-2 31.5h322" fill="none" stroke="#281e12" stroke-dasharray="1 3"/><path d="M0 32.5h320" fill="none" stroke="#281e12" stroke-dasharray="1 1"/><path d="M-2 33.5h322" fill="none" stroke="#281e12" stroke-dasharray="3 1"/><path d="M0 48.5h320" fill="none" stroke="#382a17" stroke-dasharray="1 3"/><path d="M-1 49.5h321" fill="none" stroke="#382a17" stroke-dasharray="1 1"/><path d="M0 50.5h320" fill="none" stroke="#382a17" stroke-dasharray="3 1"/><path d="M-2 65.5h322" fill="none" stroke="#4a381d" stroke-dasharray="1 3"/><path d="M0 66.5h320" fill="none" stroke="#4a381d" stroke-dasharray="1 1"/><path d="M-2 67.5h322" fill="none" stroke="#4a381d" stroke-dasharray="3 1"/><path d="M0 82.5h320" fill="none" stroke="#5e4823" stroke-dasharray="1 3"/><path d="M-1 83.5h321" fill="none" stroke="#5e4823" stroke-dasharray="1 1"/><path d="M0 84.5h320" fill="none" stroke="#5e4823" stroke-dasharray="3 1"/><path fill="#b7a479" d="M128 1h1v1h-1zM253 1h1v1h-1zM196 3h1v1h-1zM114 6h1v1h-1zM17 10h1v1h-1zM272 12h1v1h-1zM188 15h1v1h-1zM301 28h1v1h-1zM96 30h1v1h-1zM130 39h1v1h-1zM169 40h1v1h-1zM205 40h1v1h-1zM188 41h1v1h-1zM237 41h1v1h-1zM50 42h1v1h-1zM7 43h1v1h-1zM294 43h1v1h-1zM26 44h1v1h-1zM272 46h1v1h-1zM73 49h1v1h-1zM97 53h1v1h-1zM293 56h1v1h-1zM152 65h1v1h-1z"/><path fill="#9c885f" d="M64 0h1v1h-1zM63 1h3v1h-3zM64 2h1v1h-1zM160 24h1v1h-1zM159 25h3v1h-3zM160 26h1v1h-1zM49 41h1v1h-1zM48 42h3v1h-3zM214 42h1v1h-1zM49 43h1v1h-1zM213 43h3v1h-3zM214 44h1v1h-1zM104 63h1v1h-1zM103 64h3v1h-3zM104 65h1v1h-1z"/><path fill="#fff0c0" d="M69 14h1v1h-1zM183 20h1v1h-1zM160 25h1v1h-1zM49 42h1v1h-1zM104 64h1v1h-1zM316 67h1v1h-1z"/><path fill="#fff0c0" d="M98 2h1v1h-1zM32 13h1v1h-1zM188 24h1v1h-1zM37 36h1v1h-1zM21 41h1v1h-1zM214 43h1v1h-1zM197 58h1v1h-1zM28 59h1v1h-1z"/><path fill="#fff0c0" d="M64 1h1v1h-1zM255 9h1v1h-1zM86 18h1v1h-1zM101 27h1v1h-1zM140 27h1v1h-1zM98 29h1v1h-1zM137 36h1v1h-1zM39 39h1v1h-1zM82 62h1v1h-1z"/><path fill="#3a2c16" d="M0 120V88h2V88h2V89h2V89h2V90h2V91h2V92h2V93h2V94h2V95h2V95h2V96h2V95h2V93h2V94h2V93h2V92h2V90h2V90h2V90h2V89h2V88h2V88h2V87h2V87h2V85h2V85h2V83h2V84h2V83h2V82h2V82h2V81h2V79h2V80h2V79h2V78h2V77h2V77h2V77h2V77h2V77h2V79h2V78h2V80h2V81h2V79h2V79h2V78h2V79h2V80h2V81h2V83h2V84h2V83h2V82h2V81h2V80h2V79h2V77h2V77h2V76h2V76h2V76h2V76h2V78h2V77h2V79h2V80h2V80h2V82h2V82h2V84h2V85h2V86h2V87h2V88h2V89h2V89h2V91h2V92h2V93h2V93h2V94h2V95h2V96h2V97h2V98h2V98h2V100h2V101h2V102h2V103h2V104h2V103h2V104h2V103h2V103h2V103h2V104h2V104h2V104h2V103h2V104h2V104h2V104h2V104h2V104h2V104h2V104h2V103h2V104h2V104h2V104h2V103h2V104h2V104h2V104h2V104h2V104h2V104h2V104h2V104h2V104h2V103h2V104h2V104h2V103h2V104h2V103h2V104h2V104h2V104h2V104h2V104h2V104h2V104h2V104h2V104h2V103h2V101h2V101h2V99h2V100h2V99h2V98h2V96h2V96h2V95h2V93h2V93h2V92h2V91h2V90h2V89h2V88h2V87h2V86h2V85h2V83h2V84h2V120z"/><path fill="#241b0f" d="M205 94h25v1h-25zM196 95h43v1h-43zM190 96h55v1h-55zM184 97h67v1h-67zM180 98h75v1h-75zM176 99h83v1h-83zM172 100h91v1h-91zM169 101h97v1h-97zM167 102h102v1h-102zM167 103h105v1h-105zM167 104h108v1h-108zM167 105h110v9h-110zM167 114h38v1h-38zM230 114h47v1h-47zM167 115h29v1h-29zM239 115h38v1h-38zM167 116h23v1h-23zM245 116h32v1h-32zM167 117h17v1h-17zM251 117h26v1h-26zM167 118h13v1h-13zM255 118h22v1h-22zM167 119h9v1h-9zM259 119h18v1h-18z"/><path fill="#0d0907" d="M197 36h1v4h-1zM248 38h1v1h-1zM247 39h3v2h-3zM198 40h1v1h-1zM197 41h3v2h-3zM246 41h5v1h-5zM245 42h7v2h-7zM196 43h5v2h-5zM244 44h9v2h-9zM195 45h7v2h-7zM243 46h11v1h-11zM194 47h9v2h-9zM242 47h13v1h-13zM243 48h10v26h-10zM193 49h11v2h-11zM192 51h13v1h-13zM193 52h10v24h-10zM209 55h2v2h-2zM213 55h2v2h-2zM217 55h2v2h-2zM221 55h2v2h-2zM225 55h2v2h-2zM229 55h2v2h-2zM233 55h2v2h-2zM209 57h28v17h-28zM185 74h2v2h-2zM189 74h2v2h-2zM205 74h2v2h-2zM209 74h30v2h-30zM241 74h14v2h-14zM257 74h2v2h-2zM185 76h76v18h-76z"/><path fill="#7a5524" d="M221 84h4v1h-4zM220 85h6v9h-6z"/><path class="win" style="animation-delay:-2.1s" fill="#f0c96b" d="M198 57h1v2h-1zM219 68h1v2h-1z"/><path class="win" style="animation-delay:-3.7s" fill="#ffb347" d="M199 65h1v2h-1zM245 68h1v2h-1z"/><path fill="#060403" d="M0 110h320v10h-320z"/><g class="veil" opacity=".5"><rect width="136" height="120" fill="#050403"/><path d="M136.5 0v120M137.5 -1v120M138.5 0v120M139.5 -1v120M140.5 0v120M141.5 -1v120M142.5 0v120M143.5 -1v120M144.5 0v120M145.5 -1v120M146.5 0v120M147.5 -1v120M148.5 0v120M149.5 -1v120M150.5 0v120M151.5 -1v120M152.5 0v120M153.5 -1v120M154.5 0v120M155.5 -1v120M156.5 0v120M157.5 -1v120M158.5 0v120M159.5 -1v120" stroke="#050403" stroke-dasharray="1 1"/><path d="M160.5 0v120M161.5 -2v120M162.5 0v120M163.5 -2v120M164.5 0v120M165.5 -2v120M166.5 0v120M167.5 -2v120M168.5 0v120M169.5 -2v120M170.5 0v120M171.5 -2v120M172.5 0v120M173.5 -2v120M174.5 0v120M175.5 -2v120M176.5 0v120M177.5 -2v120M178.5 0v120M179.5 -2v120M180.5 0v120M181.5 -2v120M182.5 0v120M183.5 -2v120" stroke="#050403" stroke-dasharray="1 3"/></g></svg>
+  <div class="words">
+    <p class="kicker">The Dark Ages · Sixteen Stages · Sixty Wellsprings</p>
+    <h1>War of the Realms</h1>
+    <p class="tagline">An age of great houses and old magic, of courts that kill and souls that climb.</p>
+    <nav class="cta" aria-label="Begin">
+      <a class="btn btn--hot" href="./start-here"><img src="static/wotr/ui/icon-book.svg" width="16" height="16" alt="">Start Here</a>
+      <a class="btn" href="./the-magic-system/first-steps/how-magic-works"><img src="static/wotr/ui/icon-crystal.svg" width="16" height="16" alt="">How Magic Works</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h2 class="rule">The World</h2>
+  <p class="pitch">Cities whose lamps burn the color of the wardens who keep them. Souls that wake and climb a ladder of <em>sixteen Stages</em>, each step paid for with what nearly broke them, or with gold. Great houses and old blood, sects and guilds, crowns and crews, and older things that crawl out of the Wells.</p>
+
+  <h2 class="rule">Enter the Codex</h2>
+  <section class="grid" aria-label="Sections">
+    <a class="card" href="./the-magic-system/">
+      <span class="card__top"><img src="static/wotr/kind/magic.svg" width="32" height="32" alt=""><span class="card__num">I</span></span>
+      <h2>The Magic System</h2>
+      <p>The Soul Crystal, the three Paths, the Sixty Wellsprings, releases, Drafts and the Stages that measure a soul.</p>
+      <span class="card__go">Read on</span>
+    </a>
+    <a class="card" href="./races--and--peoples/">
+      <span class="card__top"><img src="static/wotr/kind/peoples.svg" width="32" height="32" alt=""><span class="card__num">II</span></span>
+      <h2>Races &amp; Peoples</h2>
+      <p>Dawi and elves, beastkin and the steppe clans, and the tongues they swear in.</p>
+      <span class="card__go">Read on</span>
+    </a>
+    <a class="card" href="./factions,-bloodlines--and--institutions/">
+      <span class="card__top"><img src="static/wotr/kind/factions.svg" width="32" height="32" alt=""><span class="card__num">III</span></span>
+      <h2>Factions &amp; Bloodlines</h2>
+      <p>The Guild Accord, the great houses, the orders and the bloodlines that rule them.</p>
+      <span class="card__go">Read on</span>
+    </a>
+    <a class="card" href="./the-bestiary/">
+      <span class="card__top"><img src="static/wotr/kind/bestiary.svg" width="32" height="32" alt=""><span class="card__num">IV</span></span>
+      <h2>The Bestiary</h2>
+      <p>Natural beasts, aberrations, summoned things, and the masked spawn of the Wells.</p>
+      <span class="card__go">Read on</span>
+    </a>
+    <a class="card" href="./cosmology--and--metaphysics/">
+      <span class="card__top"><img src="static/wotr/kind/cosmology.svg" width="32" height="32" alt=""><span class="card__num">V</span></span>
+      <h2>Cosmology</h2>
+      <p>The three planes, the Archons and the Titans, the Veil, and the faiths that argue over them.</p>
+      <span class="card__go">Read on</span>
+    </a>
+    <a class="card" href="./geography-of-the-nine/">
+      <span class="card__top"><img src="static/wotr/kind/geography.svg" width="32" height="32" alt=""><span class="card__num">VI</span></span>
+      <h2>Geography of the Nine</h2>
+      <p>Nine worlds on one axis: the four quarters of the Meridian and the eight hung above and below, with their roads, seats and crossings.</p>
+      <span class="card__go">Read on</span>
+    </a>
+    <a class="card" href="./lore--and--history/">
+      <span class="card__top"><img src="static/wotr/kind/lore.svg" width="32" height="32" alt=""><span class="card__num">VII</span></span>
+      <h2>Lore &amp; History</h2>
+      <p>The recovered journals, the codices and what the record kept of the ages.</p>
+      <span class="card__go">Read on</span>
+    </a>
+    <a class="card" href="./materials,-alchemy--and--trade/">
+      <span class="card__top"><img src="static/wotr/kind/materials.svg" width="32" height="32" alt=""><span class="card__num">VIII</span></span>
+      <h2>Alchemy &amp; Trade</h2>
+      <p>The Great Work at the bench, the Drafts and tags it sells, and what everything is made of and costs.</p>
+      <span class="card__go">Read on</span>
+    </a>
+    <a class="card" href="./the-war-cycle/">
+      <span class="card__top"><img src="static/wotr/kind/war.svg" width="32" height="32" alt=""><span class="card__num">IX</span></span>
+      <h2>The War Cycle</h2>
+      <p>How a war is paid for, marched, fought, survived and buried.</p>
+      <span class="card__go">Read on</span>
+    </a>
+  </section>
+
+  <h2 class="rule">Quick Roads</h2>
+  <section class="links" aria-label="Quick links">
+    <a class="link" href="./the-magic-system/first-steps/the-measures-at-a-glance"><b>The Measures</b><span>Level, Stage, Grade at a glance</span></a>
+    <a class="link" href="./characters/"><b>Characters</b><span>The people of the realms</span></a>
+    <a class="link" href="./factions,-bloodlines--and--institutions/factions-at-a-glance"><b>Factions at a Glance</b><span>Who wants what</span></a>
+    <a class="link" href="./the-magic-system/the-soul-and-the-climb/release-forms"><b>Release Forms</b><span>First, Second, Third</span></a>
+    <a class="link" href="./a-reader's-codex"><b>Glossary</b><span>A Reader's Codex</span></a>
+    <a class="link" href="./the-magic-system/the-soul-and-the-climb/the-sixteen-stages"><b>The Sixteen Stages</b><span>The ladder of a soul</span></a>
+    <a class="link" href="./materials,-alchemy--and--trade/alchemy/the-common-drafts"><b>The Common Drafts</b><span>What a bottle costs</span></a>
+  </section>
+</main>
+
+<footer>
+  <p class="mark">War of the Realms</p>
+  The world moves whether or not you are looking at it.
+</footer>
+</div>
+
+</body>
+</html>
