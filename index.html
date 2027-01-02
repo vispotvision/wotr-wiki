@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en-US" saved-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>War of the Realms</title>
+<meta name="description" content="Explore the Nine, follow a traveler to Ashbury, or search the War of the Realms archive.">
+<meta property="og:title" content="War of the Realms">
+<meta property="og:description" content="A mythic epic of a medieval world that runs on old magic: great houses at odds, lethal courts, ancient powers, and souls that climb a ladder of sixteen Stages.">
+<link rel="icon" href="./static/icon.png">
+<link rel="preload" href="static/wotr/fonts/JacquardaBastarda9.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* the codex's own faces (SIL OFL, licenses beside them), served from the site itself */
+  @font-face { font-family: "Jacquarda Bastarda 9"; font-weight: 400; font-display: swap; src: url("static/wotr/fonts/JacquardaBastarda9.woff2") format("woff2"); }
+  @font-face { font-family: "Jacquard 24"; font-weight: 400; font-display: swap; src: url("static/wotr/fonts/Jacquard24.woff2") format("woff2"); }
+  @font-face { font-family: "Jacquard 12"; font-weight: 400; font-display: swap; src: url("static/wotr/fonts/Jacquard12.woff2") format("woff2"); }
+  @font-face { font-family: "Silkscreen"; font-weight: 400; font-display: swap; src: url("static/wotr/fonts/Silkscreen.woff2") format("woff2"); }
+  @font-face { font-family: "Silkscreen"; font-weight: 700; font-display: swap; src: url("static/wotr/fonts/Silkscreen-Bold.woff2") format("woff2"); }
+  @font-face { font-family: "Pixelify Sans"; font-weight: 400 700; font-display: swap; src: url("static/wotr/fonts/PixelifySans.woff2") format("woff2"); }
+  @font-face { font-family: "Crimson Pro"; font-weight: 200 900; font-display: swap; src: url("static/wotr/fonts/CrimsonPro.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Crimson Pro"; font-weight: 200 900; font-display: swap; src: url("static/wotr/fonts/CrimsonPro-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Crimson Pro"; font-style: italic; font-weight: 400; font-display: swap; src: url("static/wotr/fonts/CrimsonPro-Italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Crimson Pro"; font-style: italic; font-weight: 400; font-display: swap; src: url("static/wotr/fonts/CrimsonPro-Italic-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+  :root {
+    color-scheme: dark;
+    --bg: #100d0a;
+    --panel: #1c1510;
+    --hover: #2b241c;
+    --gold: #d8ab4f;
+    --bright: #f0c96b;
+    --text: #dcd0bb;
+    --strong: #f4e7c8;
+    --edge: #b98a3a;
+    --paper: url("static/wotr/ui/dither-dark-50.svg");
+    --frame: url("static/wotr/ui/frame-panel-dark.svg");
+    --dialog: url("static/wotr/ui/frame-dialog-dark.svg");
+    --divider: url("static/wotr/ui/divider-dark.svg");
+    --title: "Jacquarda Bastarda 9", "Jacquard 24", serif;
+    --pixel: "Pixelify Sans", sans-serif;
+    --ui: "Silkscreen", monospace;
+    --body: "Crimson Pro", Georgia, serif;
+    --rule: color-mix(in srgb, var(--edge) 44%, var(--bg));
+    font-variant-ligatures: none;
+    scroll-padding-block: 24px;
+  }
+  :root[saved-theme="light"] {
+    color-scheme: light;
+    --bg: #f5eedf;
+    --panel: #fbf6ea;
+    --hover: #efe6d2;
+    --gold: #8a5a12;
+    --bright: #6b4410;
+    --text: #1c1510;
+    --strong: #1c1510;
+    --edge: #8a5a12;
+    --paper: none;
+    --frame: url("static/wotr/ui/frame-panel-light.svg");
+    --dialog: url("static/wotr/ui/frame-dialog-light.svg");
+    --divider: url("static/wotr/ui/divider-light.svg");
+  }
+  [data-wotr-text="pixel"] { --body: var(--pixel); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    color: var(--text);
+    background: var(--bg) var(--paper) 0 0 / 4px 4px;
+    font: 1.1875rem/1.4 var(--body);
+    overflow-wrap: anywhere;
+  }
+  h1, h2, p, ul { margin: 0; }
+  img, svg { display: block; image-rendering: pixelated; }
+  a, button { color: inherit; text-decoration: none; cursor: pointer; }
+  input, button { font: inherit; border-radius: 0; background: var(--panel); border: 1px solid var(--edge); }
+  :focus-visible { outline: 2px solid var(--bright); outline-offset: 4px; }
+  a:hover, button:hover, button[aria-pressed="true"] { color: var(--bright); background-color: var(--hover); }
+  .wrap { width: min(1160px, 100% - 48px); margin-inline: auto; }
+  .skip { position: absolute; z-index: 2; left: 12px; top: 12px; padding: 12px; background: var(--panel); }
+  .skip:not(:focus) { clip-path: inset(50%); }
+  .bar { border-bottom: 1px solid var(--rule); background: var(--bg); }
+  .top, .top a, .top button, .tools, .quick, .quick a, footer, .resume {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 1.125rem/1.25 var(--pixel);
+  }
+  .top { min-height: 72px; flex-wrap: wrap; padding-block: 8px; }
+  .top a, .top button, .quick a, footer a { min-height: 44px; padding: 8px; }
+  .top .brand { color: var(--bright); font-size: 1.5rem; font-weight: 600; padding-left: 0; margin-right: 24px; }
+  .tools { margin-left: auto; gap: 8px; }
+  .tools button, .tools a { min-width: 44px; justify-content: center; color: var(--gold); }
+  .tools img { width: 24px; height: 24px; }
+  #type { font-size: 1.25rem; }
+  #type[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; }
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: clamp(240px, 27vw, 332px);
+    margin: 24px 0 20px;
+    border: 10px solid transparent;
+    border-image: var(--dialog) 5 fill / 10px stretch;
+    background: #0a0806;
+    background-clip: padding-box;
+    box-shadow: 4px 4px 0 #0003;
+  }
+  .wotr-px-art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+  .words { padding: 32px 40px; color: #f4e7c8; text-shadow: 2px 2px #0a0806; }
+  .kicker { display: flex; gap: 12px; align-items: center; font: .875rem/1.5 var(--ui); letter-spacing: .06em; color: #f0c96b; }
+  .kicker::before { content: ""; width: 32px; height: 2px; background: currentColor; }
+  h1 {
+    font: 400 clamp(2.25rem, 5.1vw, 4.125rem)/1.05 var(--title);
+    color: #ffda81;
+    margin: 12px 0 16px;
+    text-shadow: 2px 2px #0a0806, -2px -2px #0a0806, 4px 4px #6e4a14;
+  }
+  .tagline { font-size: 1.375rem; line-height: 1.3; }
+  .paths, .directory, .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .paths a, .resume {
+    border: 8px solid transparent;
+    border-image: var(--frame) 4 fill / 8px stretch;
+    box-shadow: 4px 4px 0 #0003;
+  }
+  .paths a:hover, .resume:hover { outline: 2px solid var(--edge); outline-offset: 0; }
+  .paths img { width: 100%; aspect-ratio: 3.32; object-fit: cover; border-bottom: 2px solid var(--rule); }
+  .paths div { padding: 12px 16px 16px; }
+  .paths strong, .directory strong { color: var(--bright); font: 500 clamp(1.25rem, 2.1vw, 1.625rem)/1.2 var(--pixel); }
+  .paths strong { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .paths strong::after, .resume::after {
+    content: "";
+    flex: none;
+    margin-left: auto;
+    width: 20px;
+    height: 16px;
+    background: var(--gold);
+    clip-path: polygon(0 38%,60% 38%,60% 15%,52% 15%,52% 0,70% 0,70% 15%,80% 15%,80% 30%,90% 30%,90% 40%,100% 40%,100% 60%,90% 60%,90% 70%,80% 70%,80% 85%,70% 85%,70% 100%,52% 100%,52% 85%,60% 85%,60% 62%,0 62%);
+  }
+  .paths span, .directory span { display: block; text-wrap: pretty; margin-top: 4px; line-height: 1.3; }
+  .resume { margin-top: 20px; padding: 12px 16px; flex-wrap: wrap; }
+  .resume strong { color: var(--bright); }
+  .lookup { margin: 32px auto 12px; }
+  .field { display: flex; gap: 20px; align-items: center; }
+  label, h2 { color: var(--bright); font: 500 1.75rem/1.25 var(--pixel); }
+  input {
+    min-width: 0;
+    flex: 1;
+    padding: 12px 12px 12px 48px;
+    color: var(--strong);
+    background: var(--panel) url("static/wotr/ui/icon-magnifier.svg") 12px center / 24px no-repeat;
+  }
+  input::placeholder { color: var(--text); opacity: .85; }
+  #status:not(:empty) { padding-top: 12px; }
+  #results { padding: 0; list-style: none; }
+  #results a { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--rule); padding: 8px; }
+  #results span { color: var(--gold); font: 1rem/1.4 var(--pixel); }
+  .quick { justify-content: space-between; flex-wrap: wrap; margin-block: 16px 32px; gap: 8px; }
+  .quick img, .directory img { width: 32px; height: 32px; }
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 32px 0 16px;
+    text-align: center;
+  }
+  .rule::before,
+  .rule::after {
+    content: "";
+    flex: 1;
+    height: 9px;
+    background:
+      url("static/wotr/ui/gem-9.svg") var(--gem-at, right) center / 9px 9px no-repeat,
+      repeating-linear-gradient(90deg, var(--edge) 0 2px, transparent 2px 4px) 0 50% / calc(100% - 16px) 2px no-repeat;
+  }
+  .rule::after { --gem-at: left; background-position: left center, 16px 50%; }
+  .directory { gap: 0 24px; }
+  .directory a { display: flex; gap: 12px; padding: 20px 8px; border-bottom: 1px solid var(--rule); }
+  .directory strong { color: var(--strong); font-size: 1.375rem; }
+  .directory span { font-size: 1.125rem; }
+  .directory a:hover strong, .links a:hover b { text-decoration: underline; }
+  .links { gap: 8px 24px; }
+  .links a { padding: 12px; border-left: 2px solid var(--edge); }
+  .links b { display: block; color: var(--gold); font: 500 1.125rem/1.3 var(--pixel); }
+  .links span { font-size: 1.125rem; }
+  footer { flex-wrap: wrap; justify-content: space-between; margin-top: 32px; padding: 44px 0 28px; background: var(--divider) center top / min(480px, 100%) 24px no-repeat; }
+  footer p { font: italic 1.125rem/1.4 var(--body); }
+  footer a { color: var(--gold); display: flex; align-items: center; }
+  /* the scene's one motion, in pixel steps */
+  .wotr-px-art .tw { animation: px-twinkle 3.2s steps(1) infinite; }
+  .wotr-px-art .win { animation: px-window 6s steps(1) infinite; }
+  .wotr-px-art .glow { animation: px-glow 2.4s steps(1) infinite; }
+  .wotr-px-art .sh { animation: px-shimmer 3s steps(1) infinite; }
+  .wotr-px-art .em { opacity: 0; animation: px-rise 4s steps(14) infinite; }
+  .wotr-px-art .fl { opacity: 0; animation: px-flame 0.48s steps(1) infinite; }
+  .wotr-px-art .fl2 { animation-delay: -0.16s; }
+  .wotr-px-art .fl3 { animation-delay: -0.32s; }
+  @keyframes px-twinkle { 0%, 60%, 100% { opacity: 1; } 70% { opacity: 0.35; } 80% { opacity: 0; } 90% { opacity: 0.35; } }
+  @keyframes px-window { 0%, 100% { opacity: 1; } 40% { opacity: 0.55; } 44% { opacity: 1; } 71% { opacity: 0.7; } 74% { opacity: 1; } }
+  @keyframes px-glow { 0%, 100% { opacity: 1; } 33% { opacity: 0.72; } 66% { opacity: 0.88; } }
+  @keyframes px-shimmer { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1px); } }
+  @keyframes px-flame { 0%, 33.33% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
+  @keyframes px-rise { 0% { transform: translate(0, 0); opacity: 1; } 70% { opacity: 1; } 85% { opacity: 0.5; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+
+  @media (max-width: 1000px) {
+    .top { gap: 4px; }
+    .top .brand { margin-right: 4px; }
+    .top a { font-size: 1rem; }
+    .words { padding: 24px; }
+    .tagline { font-size: 1.1875rem; }
+    .paths { gap: 12px; }
+    .paths div { padding: 12px 8px; }
+    .paths span { font-size: 1.0625rem; }
+    .paths strong::after { display: none; }
+    .directory, .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 820px) {
+    .top .extra, .tools a span { display: none; }
+    .kicker { font-size: .75rem; gap: 8px; }
+    .kicker::before { width: 20px; }
+  }
+  @media (max-width: 700px) {
+    .wrap { width: calc(100% - 24px); }
+    .top { min-height: 60px; }
+    .top .brand { font-size: 1.125rem; gap: 8px; }
+    .brand svg { width: 28px; }
+    .top > a:not(.brand) { display: none; }
+    .tools { gap: 4px; }
+    .hero { display: block; margin: 12px 0; background: none; }
+    .wotr-px-art { position: static; aspect-ratio: 320/120; height: auto; }
+    .wotr-px-art .veil { display: none; }
+    .words { padding: 12px 8px 16px; background: #100d0a; text-align: center; }
+    .kicker { justify-content: center; letter-spacing: 0; }
+    .kicker::before { display: none; }
+    h1 { font-size: clamp(1.875rem, 8.9vw, 3rem); margin: 4px 0 8px; }
+    .tagline { font-size: 1.125rem; }
+    .paths, .directory, .links { grid-template-columns: minmax(0, 1fr); }
+    .paths a { display: grid; grid-template-columns: 25% 1fr; }
+    .paths img { height: 100%; aspect-ratio: auto; min-height: 80px; border: none; }
+    .paths a:first-child img { object-position: 70% center; }
+    .paths div { align-self: center; padding: 8px 12px; }
+    .paths strong { font-size: 1.25rem; }
+    .paths span { font-size: 1.0625rem; margin-top: 4px; text-wrap: balance; }
+    .field { display: grid; gap: 8px; }
+    #query { scroll-margin-top: 3rem; }
+    .lookup, .rule { margin-top: 24px; }
+    label, h2 { font-size: 1.5rem; }
+    .quick { grid-template-columns: 1fr 1fr; gap: 4px; }
+    .quick a { font-size: 1rem; gap: 8px; padding: 4px; }
+    .quick img { width: 24px; height: 24px; }
+    .directory a { padding: 16px 4px; }
+    footer { justify-content: center; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .wotr-px-art .fl { opacity: 0; }
+    .wotr-px-art .fl1 { opacity: 1; }
+    .wotr-px-art .em { opacity: 0; }
+  }
+</style>
+</head>
+<body id="top">
+
+<a class="skip" href="#begin">Skip to the three choices</a>
+<header class="bar">
+  <nav class="wrap top" aria-label="Archive">
+    <a href="#directory" class="brand">
+<svg viewBox="0 0 36 32" width="40" height="36" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M17 0h2v4h2v2h3v2h-3v2h-2v4h-2v-4h-2V8h-3V6h3V4h2zM8 4h2v2H8zM26 4h2v2h-2zM1 14h2v12h9v2h4v2h4v-2h4v-2h9V14h2v14H25v2h-4v2h-6v-2h-4v-2H1z"/><path fill-rule="evenodd" d="M5 10h5v2h4v2h2v2h4v-2h2v-2h4v-2h5v14h-6v2h-4v2h-6v-2h-4v-2H5zM7 13v9h5v2h4v-6h-2v-2h-3v-2H9v-1zm22 0h-2v1h-2v2h-3v2h-2v6h4v-2h5z"/></svg>
+      The Archive</a>
+    <a href="./start-here">Start Here</a>
+    <a href="./geography-of-the-nine/the-atlas">Atlas</a>
+    <a href="./lore--and--history/the-ages-of-the-world/the-timeline">Timeline</a>
+    <a class="extra" href="./characters/the-relationship-web">Connections</a>
+    <div class="tools" hidden>
+      <a href="#query" aria-label="Search the archive"><img src="static/wotr/ui/icon-magnifier.svg" alt=""><span>Search</span></a>
+      <button id="theme" type="button" aria-label="Switch to Day" title="Switch to Day"><img src="static/wotr/ui/icon-sun.svg" alt=""></button>
+      <button id="type" type="button" aria-label="Pixel text" title="Pixel text" aria-pressed="false">Aa</button>
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+  <header class="hero">
+    <svg class="wotr-px-art" viewBox="0 0 320 120" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect y="0" width="320" height="17" fill="#130e0c"/><rect y="17" width="320" height="17" fill="#1b140e"/><rect y="34" width="320" height="17" fill="#281e12"/><rect y="51" width="320" height="17" fill="#382a17"/><rect y="68" width="320" height="17" fill="#4a381d"/><rect y="85" width="320" height="35" fill="#5e4823"/><path d="M0 14.5h320" fill="none" stroke="#1b140e" stroke-dasharray="1 3"/><path d="M-1 15.5h321" fill="none" stroke="#1b140e" stroke-dasharray="1 1"/><path d="M0 16.5h320" fill="none" stroke="#1b140e" stroke-dasharray="3 1"/><path d="M-2 31.5h322" fill="none" stroke="#281e12" stroke-dasharray="1 3"/><path d="M0 32.5h320" fill="none" stroke="#281e12" stroke-dasharray="1 1"/><path d="M-2 33.5h322" fill="none" stroke="#281e12" stroke-dasharray="3 1"/><path d="M0 48.5h320" fill="none" stroke="#382a17" stroke-dasharray="1 3"/><path d="M-1 49.5h321" fill="none" stroke="#382a17" stroke-dasharray="1 1"/><path d="M0 50.5h320" fill="none" stroke="#382a17" stroke-dasharray="3 1"/><path d="M-2 65.5h322" fill="none" stroke="#4a381d" stroke-dasharray="1 3"/><path d="M0 66.5h320" fill="none" stroke="#4a381d" stroke-dasharray="1 1"/><path d="M-2 67.5h322" fill="none" stroke="#4a381d" stroke-dasharray="3 1"/><path d="M0 82.5h320" fill="none" stroke="#5e4823" stroke-dasharray="1 3"/><path d="M-1 83.5h321" fill="none" stroke="#5e4823" stroke-dasharray="1 1"/><path d="M0 84.5h320" fill="none" stroke="#5e4823" stroke-dasharray="3 1"/><path fill="#b7a479" d="M128 1h1v1h-1zM253 1h1v1h-1zM196 3h1v1h-1zM114 6h1v1h-1zM17 10h1v1h-1zM272 12h1v1h-1zM188 15h1v1h-1zM301 28h1v1h-1zM96 30h1v1h-1zM130 39h1v1h-1zM169 40h1v1h-1zM205 40h1v1h-1zM188 41h1v1h-1zM237 41h1v1h-1zM50 42h1v1h-1zM7 43h1v1h-1zM294 43h1v1h-1zM26 44h1v1h-1zM272 46h1v1h-1zM73 49h1v1h-1zM97 53h1v1h-1zM293 56h1v1h-1zM152 65h1v1h-1z"/><path fill="#9c885f" d="M64 0h1v1h-1zM63 1h3v1h-3zM64 2h1v1h-1zM160 24h1v1h-1zM159 25h3v1h-3zM160 26h1v1h-1zM49 41h1v1h-1zM48 42h3v1h-3zM214 42h1v1h-1zM49 43h1v1h-1zM213 43h3v1h-3zM214 44h1v1h-1zM104 63h1v1h-1zM103 64h3v1h-3zM104 65h1v1h-1z"/><path fill="#fff0c0" d="M69 14h1v1h-1zM183 20h1v1h-1zM160 25h1v1h-1zM49 42h1v1h-1zM104 64h1v1h-1zM316 67h1v1h-1z"/><path fill="#fff0c0" d="M98 2h1v1h-1zM32 13h1v1h-1zM188 24h1v1h-1zM37 36h1v1h-1zM21 41h1v1h-1zM214 43h1v1h-1zM197 58h1v1h-1zM28 59h1v1h-1z"/><path fill="#fff0c0" d="M64 1h1v1h-1zM255 9h1v1h-1zM86 18h1v1h-1zM101 27h1v1h-1zM140 27h1v1h-1zM98 29h1v1h-1zM137 36h1v1h-1zM39 39h1v1h-1zM82 62h1v1h-1z"/><path fill="#3a2c16" d="M0 120V88h2V88h2V89h2V89h2V90h2V91h2V92h2V93h2V94h2V95h2V95h2V96h2V95h2V93h2V94h2V93h2V92h2V90h2V90h2V90h2V89h2V88h2V88h2V87h2V87h2V85h2V85h2V83h2V84h2V83h2V82h2V82h2V81h2V79h2V80h2V79h2V78h2V77h2V77h2V77h2V77h2V77h2V79h2V78h2V80h2V81h2V79h2V79h2V78h2V79h2V80h2V81h2V83h2V84h2V83h2V82h2V81h2V80h2V79h2V77h2V77h2V76h2V76h2V76h2V76h2V78h2V77h2V79h2V80h2V80h2V82h2V82h2V84h2V85h2V86h2V87h2V88h2V89h2V89h2V91h2V92h2V93h2V93h2V94h2V95h2V96h2V97h2V98h2V98h2V100h2V101h2V102h2V103h2V104h2V103h2V104h2V103h2V103h2V103h2V104h2V104h2V104h2V103h2V104h2V104h2V104h2V104h2V104h2V104h2V104h2V103h2V104h2V104h2V104h2V103h2V104h2V104h2V104h2V104h2V104h2V104h2V104h2V104h2V104h2V103h2V104h2V104h2V103h2V104h2V103h2V104h2V104h2V104h2V104h2V104h2V104h2V104h2V104h2V104h2V103h2V101h2V101h2V99h2V100h2V99h2V98h2V96h2V96h2V95h2V93h2V93h2V92h2V91h2V90h2V89h2V88h2V87h2V86h2V85h2V83h2V84h2V120z"/><path fill="#241b0f" d="M205 94h25v1h-25zM196 95h43v1h-43zM190 96h55v1h-55zM184 97h67v1h-67zM180 98h75v1h-75zM176 99h83v1h-83zM172 100h91v1h-91zM169 101h97v1h-97zM167 102h102v1h-102zM167 103h105v1h-105zM167 104h108v1h-108zM167 105h110v9h-110zM167 114h38v1h-38zM230 114h47v1h-47zM167 115h29v1h-29zM239 115h38v1h-38zM167 116h23v1h-23zM245 116h32v1h-32zM167 117h17v1h-17zM251 117h26v1h-26zM167 118h13v1h-13zM255 118h22v1h-22zM167 119h9v1h-9zM259 119h18v1h-18z"/><path fill="#0d0907" d="M197 36h1v4h-1zM248 38h1v1h-1zM247 39h3v2h-3zM198 40h1v1h-1zM197 41h3v2h-3zM246 41h5v1h-5zM245 42h7v2h-7zM196 43h5v2h-5zM244 44h9v2h-9zM195 45h7v2h-7zM243 46h11v1h-11zM194 47h9v2h-9zM242 47h13v1h-13zM243 48h10v26h-10zM193 49h11v2h-11zM192 51h13v1h-13zM193 52h10v24h-10zM209 55h2v2h-2zM213 55h2v2h-2zM217 55h2v2h-2zM221 55h2v2h-2zM225 55h2v2h-2zM229 55h2v2h-2zM233 55h2v2h-2zM209 57h28v17h-28zM185 74h2v2h-2zM189 74h2v2h-2zM205 74h2v2h-2zM209 74h30v2h-30zM241 74h14v2h-14zM257 74h2v2h-2zM185 76h76v18h-76z"/><path fill="#7a5524" d="M221 84h4v1h-4zM220 85h6v9h-6z"/><path class="win" style="animation-delay:-2.1s" fill="#f0c96b" d="M198 57h1v2h-1zM219 68h1v2h-1z"/><path class="win" style="animation-delay:-3.7s" fill="#ffb347" d="M199 65h1v2h-1zM245 68h1v2h-1z"/><path fill="#060403" d="M0 110h320v10h-320z"/><g class="veil" opacity=".5"><rect width="136" height="120" fill="#050403"/><path d="M136.5 0v120M137.5 -1v120M138.5 0v120M139.5 -1v120M140.5 0v120M141.5 -1v120M142.5 0v120M143.5 -1v120M144.5 0v120M145.5 -1v120M146.5 0v120M147.5 -1v120M148.5 0v120M149.5 -1v120M150.5 0v120M151.5 -1v120M152.5 0v120M153.5 -1v120M154.5 0v120M155.5 -1v120M156.5 0v120M157.5 -1v120M158.5 0v120M159.5 -1v120" stroke="#050403" stroke-dasharray="1 1"/><path d="M160.5 0v120M161.5 -2v120M162.5 0v120M163.5 -2v120M164.5 0v120M165.5 -2v120M166.5 0v120M167.5 -2v120M168.5 0v120M169.5 -2v120M170.5 0v120M171.5 -2v120M172.5 0v120M173.5 -2v120M174.5 0v120M175.5 -2v120M176.5 0v120M177.5 -2v120M178.5 0v120M179.5 -2v120M180.5 0v120M181.5 -2v120M182.5 0v120M183.5 -2v120" stroke="#050403" stroke-dasharray="1 3"/></g></svg>
+    <div class="words">
+      <p class="kicker">The Meridian <span aria-hidden="true">✦</span> Year 570</p>
+      <h1>War of the Realms</h1>
+      <p class="tagline">Nine worlds hang on a Titan’s spine.<br>Most stories begin in the middle one.</p>
+    </div>
+  </header>
+  <nav class="paths" id="begin" tabindex="-1" aria-label="Begin">
+    <a href="./the-way-in/a-traveler's-first-evening"><img src="assets/banners/the-inner-world-the-northern-shield.webp" alt=""><div><strong>Follow a traveler</strong><span>Walk with Edmer to Ashbury.</span></div></a>
+    <a href="./the-way-in/the-world-in-one-page"><img src="assets/banners/geography-of-the-nine.webp" alt=""><div><strong>Find your bearings</strong><span>Locate the Meridian in the Nine.</span></div></a>
+    <a href="./a-reader's-codex"><img src="assets/banners/reference-and-craft.webp" alt=""><div><strong>Look something up</strong><span>Find a name, place, or rule of magic.</span></div></a>
+  </nav>
+  <a class="resume" id="resume" hidden><strong>Continue reading</strong><span></span></a>
+
+  <section class="lookup" role="search" aria-label="Archive" hidden>
+    <div class="field">
+      <label for="query">Search the archive</label>
+      <input id="query" type="search" autocomplete="off" placeholder="Find a page by title" aria-controls="results" maxlength="160">
+    </div>
+    <p id="status" role="status"></p>
+    <ul id="results"></ul>
+  </section>
+  <noscript><p>Browse the directory below or open <a href="./a-reader's-codex"><u>A Reader’s Codex</u></a> for the glossary. Title search and saved reading need JavaScript.</p></noscript>
+  <nav class="quick" aria-label="Quick reference">
+    <a href="./the-magic-system/first-steps/magic-on-one-page"><img src="assets/icons/magic-on-one-page.webp" alt="">Magic on One Page</a>
+    <a href="./geography-of-the-nine/the-atlas"><img src="assets/icons/the-atlas.webp" alt="">Atlas</a>
+    <a href="./lore--and--history/the-ages-of-the-world/the-timeline"><img src="assets/icons/the-timeline.webp" alt="">Timeline</a>
+    <a href="./characters/"><img src="assets/icons/character-cards.webp" alt="">Characters</a>
+    <a href="./the-bestiary/"><img src="assets/icons/the-bestiary.webp" alt="">Bestiary</a>
+    <a href="./characters/the-relationship-web"><img src="static/wotr/kind/houses.svg" alt="">Connections</a>
+  </nav>
+
+  <h2 class="rule" id="directory" tabindex="-1">Full directory</h2>
+  <nav class="directory" aria-labelledby="directory">
+    <a href="./start-here"><img src="static/wotr/kind/codex.svg" alt=""><div><strong>Start Here</strong><span>The archivists’ introduction and guide to every shelf.</span></div></a>
+    <a href="./the-way-in/"><img src="static/wotr/kind/chest-open.svg" alt=""><div><strong>The Way In</strong><span>A five-stop tour of the Nine, with Edmer’s journal along the way.</span></div></a>
+    <a href="./characters/"><img src="static/wotr/kind/characters.svg" alt=""><div><strong>Characters</strong><span>Who they are, what they carry and where they stand on the Climb.</span></div></a>
+    <a href="./the-magic-system/"><img src="static/wotr/kind/magic.svg" alt=""><div><strong>The Magic System</strong><span>The Soul Crystal, the three Paths, the Sixty Wellsprings, releases, Drafts and the Stages that measure a soul.</span></div></a>
+    <a href="./races--and--peoples/"><img src="static/wotr/kind/peoples.svg" alt=""><div><strong>Races &amp; Peoples</strong><span>Dawi and elves, beastkin and the steppe clans, and the tongues they swear in.</span></div></a>
+    <a href="./factions,-bloodlines--and--institutions/"><img src="static/wotr/kind/factions.svg" alt=""><div><strong>Factions &amp; Bloodlines</strong><span>The Guild Accord, the great houses, the orders and the bloodlines that rule them.</span></div></a>
+    <a href="./the-bestiary/"><img src="static/wotr/kind/bestiary.svg" alt=""><div><strong>The Bestiary</strong><span>Natural beasts, aberrations, summoned things, and the masked spawn of the Wells.</span></div></a>
+    <a href="./cosmology--and--metaphysics/"><img src="static/wotr/kind/cosmology.svg" alt=""><div><strong>Cosmology</strong><span>Physical and spiritual reality, Fate above both, the Archons, the Titans and the Veil.</span></div></a>
+    <a href="./geography-of-the-nine/"><img src="static/wotr/kind/geography.svg" alt=""><div><strong>Geography of the Nine</strong><span>The four quarters of the Meridian and the eight worlds above and below it.</span></div></a>
+    <a href="./lore--and--history/"><img src="static/wotr/kind/lore.svg" alt=""><div><strong>Lore &amp; History</strong><span>The recovered journals, the codices and what the record kept of the ages.</span></div></a>
+    <a href="./materials,-alchemy--and--trade/"><img src="static/wotr/kind/materials.svg" alt=""><div><strong>Alchemy &amp; Trade</strong><span>The Great Work at the bench, the Drafts and tags it sells, and what everything is made of and costs.</span></div></a>
+    <a href="./the-war-cycle/"><img src="static/wotr/kind/war.svg" alt=""><div><strong>The War Cycle</strong><span>How a war is paid for, marched, fought, survived and buried.</span></div></a>
+    <a href="./artifacts/"><img src="static/wotr/kind/artifacts.svg" alt=""><div><strong>Artifacts</strong><span>Named relics and the armory of the Nine.</span></div></a>
+    <a href="./in-world-documents--and--the-narrative-archive/"><img src="static/wotr/kind/documents.svg" alt=""><div><strong>In-World Documents</strong><span>Journals, letters and other papers in their writers’ own words.</span></div></a>
+    <a href="./sources-and-inspirations/"><img src="static/wotr/kind/chest.svg" alt=""><div><strong>Sources and Inspirations</strong><span>The histories, myths and other works behind the realms.</span></div></a>
+  </nav>
+
+  <h2 class="rule" id="roads">Quick roads</h2>
+  <nav class="links" aria-labelledby="roads">
+    <a href="./the-magic-system/first-steps/how-magic-works"><b>How Magic Works</b><span>The full guide to magic</span></a>
+    <a href="./the-magic-system/first-steps/the-measures-at-a-glance"><b>The Measures</b><span>Level, Stage, Grade at a glance</span></a>
+    <a href="./characters/"><b>Characters</b><span>The people of the realms</span></a>
+    <a href="./factions,-bloodlines--and--institutions/factions-at-a-glance"><b>Factions at a Glance</b><span>Who wants what</span></a>
+    <a href="./the-magic-system/the-soul-and-the-climb/release-forms"><b>Release Forms</b><span>First, Second, Third</span></a>
+    <a href="./a-reader's-codex"><b>Glossary</b><span>A Reader's Codex</span></a>
+    <a href="./the-magic-system/the-soul-and-the-climb/the-sixteen-stages"><b>The Sixteen Stages</b><span>The ladder of a soul</span></a>
+    <a href="./materials,-alchemy--and--trade/alchemy/the-common-drafts"><b>The Common Drafts</b><span>What a bottle costs</span></a>
+  </nav>
+</main>
+<footer class="wrap">
+  <a href="./start-here">Start Here</a>
+  <p>The world moves whether or not you are looking at it.</p>
+  <a href="#top">Back to top ↑</a>
+</footer>
+<script>
+(() => {
+  const root = document.documentElement;
+  const theme = document.querySelector('#theme');
+  const type = document.querySelector('#type');
+  const query = document.querySelector('#query');
+  const status = document.querySelector('#status');
+  const results = document.querySelector('#results');
+  const resume = document.querySelector('#resume');
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* Settings still work on this page. */ }
+  }
+  function appearance(day, pixel) {
+    root.setAttribute('saved-theme', day ? 'light' : 'dark');
+    root.dataset.wotrText = pixel ? 'pixel' : 'serif';
+    theme.title = day ? 'Switch to Night' : 'Switch to Day';
+    theme.setAttribute('aria-label', theme.title);
+    theme.firstElementChild.src = day ? 'static/wotr/ui/icon-moon.svg' : 'static/wotr/ui/icon-sun.svg';
+    type.setAttribute('aria-pressed', String(pixel));
+  }
+  const isDay = () => root.getAttribute('saved-theme') === 'light';
+  const isPixel = () => root.dataset.wotrText === 'pixel';
+  appearance(read('theme') === 'light', read('wotr-text') === 'pixel');
+  theme.addEventListener('click', () => {
+    appearance(!isDay(), isPixel());
+    save('theme', root.getAttribute('saved-theme'));
+  });
+  type.addEventListener('click', () => {
+    appearance(isDay(), !isPixel());
+    save('wotr-text', root.dataset.wotrText);
+  });
+  document.querySelector('.tools').hidden = false;
+  document.querySelector('.lookup').hidden = false;
+
+  // Keep only public titles and routes. The full Quartz index also contains article bodies.
+  const fold = text => text.normalize('NFD').replace(/[\p{M}’']/gu, '').toLowerCase().trim();
+  const route = slug => './' + slug.replace(/\/index$/, '/');
+  let pages;
+  async function loadTitles() {
+    const response = await fetch('./static/contentIndex.json', {mode: 'same-origin', redirect: 'error'});
+    if (!response.ok) throw new Error('Index unavailable');
+    const data = await response.json();
+    const titles = new Map();
+    for (const [slug, item] of Object.entries(data)) {
+      if (item?.slug !== slug || typeof item.title !== 'string' || !item.title ||
+          slug === 'index' || slug.startsWith('tags/') ||
+          !/^[\p{L}\p{N}()'.,_·—-]+(?:\/[\p{L}\p{N}()'.,_·—-]+)*$/u.test(slug) ||
+          slug.split('/').some(part => part === '.' || part === '..')) continue;
+      titles.set(slug, {slug, title: item.title, key: fold(item.title)});
+    }
+    if (!titles.size) throw new Error('Empty index');
+    return titles;
+  }
+  function index() {
+    return pages ??= loadTitles().catch(() => { pages = null; return null; });
+  }
+
+  async function restore() {
+    resume.hidden = true;
+    resume.removeAttribute('href');
+    resume.querySelector('span').textContent = '';
+    if (read('wotr-reader-off') === '1') return;
+    let last;
+    try { last = JSON.parse(read('wotr-reader-last')); } catch { return; }
+    if (typeof last?.slug !== 'string' || !last.slug) return;
+    const page = (await index())?.get(last.slug);
+    if (!page || read('wotr-reader-off') === '1') return;
+    const section = typeof last.section === 'string' ? last.section.replace(/^#/, '') : '';
+    const hash = /^[\p{L}\p{M}\p{N}_.’'·—-]{1,240}$/u.test(section) ? '#' + encodeURIComponent(section) : '';
+    resume.href = route(page.slug) + hash;
+    resume.querySelector('span').textContent = page.title;
+    resume.hidden = false;
+  }
+  restore();
+  // The browser may restore the cover from memory after a visit to an article.
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      appearance(read('theme') === 'light', read('wotr-text') === 'pixel');
+      restore();
+    }
+  });
+
+  let revision = 0;
+  async function search() {
+    const current = ++revision;
+    results.replaceChildren();
+    const term = fold(query.value);
+    status.textContent = term ? 'Searching page titles…' : '';
+    if (!term) return;
+    const entries = await index();
+    if (current !== revision) return;
+    if (!entries) {
+      status.textContent = 'Search is unavailable. Browse the directory below or edit your search to try again.';
+      return;
+    }
+    const words = term.split(/\s+/);
+    const matches = [...entries.values()].filter(page => words.every(word => page.key.includes(word)));
+    const rank = page => page.key === term ? 0 : page.key.startsWith(term) ? 1 : 2;
+    matches.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
+    const count = matches.length;
+    status.textContent = !count ? 'No matching titles. Try another spelling or browse below.'
+      : count > 10 ? 'Showing 10 of ' + count + ' matches. Add a word to narrow the list.'
+      : count + (count === 1 ? ' matching title' : ' matching titles');
+    for (const page of matches.slice(0, 10)) {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = route(page.slug);
+      link.textContent = page.title;
+      const parent = entries.get(page.slug.split('/')[0] + '/index');
+      if (parent && parent !== page) {
+        const shelf = document.createElement('span');
+        shelf.textContent = parent.title;
+        link.append(shelf);
+      }
+      row.append(link);
+      results.append(row);
+    }
+  }
+  query.addEventListener('input', search);
+  query.addEventListener('keydown', event => {
+    if (event.isComposing) return;
+    if (event.key === 'Enter') results.querySelector('a')?.focus();
+    if (event.key === 'Escape') {
+      query.value = '';
+      search();
+    }
+  });
+})();
+</script>
+</body>
+</html>
